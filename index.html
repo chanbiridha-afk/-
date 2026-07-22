@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ورد — متابعة مراجعة القرآن الكريم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='75' x='50' text-anchor='middle' font-size='70'%3E☾%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===== الشريط الجانبي ===== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 64 64" class="star8">
+          <path d="M32 2 L39 22 L60 15 L45 32 L60 49 L39 42 L32 62 L25 42 L4 49 L19 32 L4 15 L25 22 Z"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>وِرْد</h1>
+        <span>متابعة مراجعة القرآن</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="mainNav">
+      <button class="nav-item active" data-tab="dashboard">
+        <span class="nav-ico">◈</span> لوحة المتابعة
+      </button>
+      <button class="nav-item" data-tab="review-new">
+        <span class="nav-ico">✎</span> تسجيل جلسة مراجعة
+      </button>
+      <button class="nav-item" data-tab="review-log">
+        <span class="nav-ico">≡</span> سجل المراجعات
+      </button>
+      <button class="nav-item" data-tab="recite-new">
+        <span class="nav-ico">◇</span> تسجيل حصة سرد
+      </button>
+      <button class="nav-item" data-tab="recite-log">
+        <span class="nav-ico">≡</span> سجل حصص السرد
+      </button>
+      <button class="nav-item" data-tab="weak">
+        <span class="nav-ico">⚠</span> آيات تحتاج تثبيت
+      </button>
+      <button class="nav-item" data-tab="stats">
+        <span class="nav-ico">▤</span> الإحصائيات
+      </button>
+      <button class="nav-item" data-tab="backup">
+        <span class="nav-ico">⇄</span> النسخ الاحتياطي
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="hijri-note">اللهم اجعل القرآن ربيع قلوبنا</div>
+    </div>
+  </aside>
+
+  <!-- ===== المحتوى الرئيسي ===== -->
+  <main class="content">
+
+    <!-- شريط علوي للجوال -->
+    <div class="mobile-topbar">
+      <button id="menuToggle" aria-label="القائمة">☰</button>
+      <span>وِرْد</span>
+    </div>
+
+    <!-- ---------- لوحة المتابعة ---------- -->
+    <section class="tab-panel active" id="tab-dashboard">
+      <header class="panel-head">
+        <h2>لوحة المتابعة</h2>
+        <p class="sub">نظرة سريعة على مسيرتك في مراجعة كتاب الله</p>
+      </header>
+
+      <div class="stat-grid" id="dashboardStats"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>آخر جلسات المراجعة</h3>
+          <div id="recentReview" class="mini-list"></div>
+        </div>
+        <div class="card">
+          <h3>آخر حصص السرد</h3>
+          <div id="recentRecite" class="mini-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>آيات بحاجة إلى إعادة تثبيت <span class="badge" id="weakCountBadge">0</span></h3>
+        <div id="dashboardWeak" class="mini-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- تسجيل جلسة مراجعة ---------- -->
+    <section class="tab-panel" id="tab-review-new">
+      <header class="panel-head">
+        <h2>تسجيل جلسة مراجعة</h2>
+        <p class="sub">سجّل تفاصيل جلسة المراجعة (الحفظ القديم) بدقة</p>
+      </header>
+
+      <form class="card form" id="formReview">
+        <div class="grid-2">
+          <label>تاريخ الإنجاز
+            <input type="date" name="date" required>
+          </label>
+          <label>اسم السورة
+            <select name="surah" required></select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>من الآية
+            <input type="number" name="from" min="1" required>
+          </label>
+          <label>إلى الآية
+            <input type="number" name="to" min="1" required>
+          </label>
+        </div>
+        <label>ملاحظات
+          <textarea name="notes" rows="3" placeholder="ملاحظات حول الجلسة، مستوى الإتقان، إلخ..."></textarea>
+        </label>
+        <label>الآيات التي تحتاج لإعادة تثبيت <span class="hint">(أرقام مفصولة بفواصل، اختياري)</span>
+          <input type="text" name="weak" placeholder="مثال: 12, 15, 20-22">
+        </label>
+        <button type="submit" class="btn-primary">حفظ الجلسة</button>
+        <div class="form-msg" id="reviewMsg"></div>
+      </form>
+    </section>
+
+    <!-- ---------- سجل المراجعات ---------- -->
+    <section class="tab-panel" id="tab-review-log">
+      <header class="panel-head">
+        <h2>سجل جلسات المراجعة</h2>
+        <p class="sub">جميع جلسات مراجعة الحفظ المسجّلة</p>
+      </header>
+      <div class="card toolbar">
+        <input type="text" id="reviewSearch" placeholder="ابحث باسم السورة...">
+      </div>
+      <div id="reviewTableWrap" class="card table-wrap"></div>
+    </section>
+
+    <!-- ---------- تسجيل حصة سرد ---------- -->
+    <section class="tab-panel" id="tab-recite-new">
+      <header class="panel-head">
+        <h2>تسجيل حصة سرد</h2>
+        <p class="sub">حصص السرد الخاصة بالمراجعة الجديدة أو التثبيت السريع</p>
+      </header>
+
+      <form class="card form" id="formRecite">
+        <div class="grid-2">
+          <label>تاريخ الحصة
+            <input type="date" name="date" required>
+          </label>
+          <label>اسم السورة
+            <select name="surah" required></select>
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>من الآية
+            <input type="number" name="from" min="1" required>
+          </label>
+          <label>إلى الآية
+            <input type="number" name="to" min="1" required>
+          </label>
+        </div>
+        <label>ملاحظات
+          <textarea name="notes" rows="3" placeholder="ملاحظات حول جودة السرد وسرعته..."></textarea>
+        </label>
+        <label>الآيات التي تحتاج لإعادة تثبيت <span class="hint">(أرقام مفصولة بفواصل، اختياري)</span>
+          <input type="text" name="weak" placeholder="مثال: 12, 15, 20-22">
+        </label>
+        <button type="submit" class="btn-primary">حفظ الحصة</button>
+        <div class="form-msg" id="reciteMsg"></div>
+      </form>
+    </section>
+
+    <!-- ---------- سجل حصص السرد ---------- -->
+    <section class="tab-panel" id="tab-recite-log">
+      <header class="panel-head">
+        <h2>سجل حصص السرد</h2>
+        <p class="sub">جميع حصص السرد المسجّلة</p>
+      </header>
+      <div class="card toolbar">
+        <input type="text" id="reciteSearch" placeholder="ابحث باسم السورة...">
+      </div>
+      <div id="reciteTableWrap" class="card table-wrap"></div>
+    </section>
+
+    <!-- ---------- آيات تحتاج تثبيت ---------- -->
+    <section class="tab-panel" id="tab-weak">
+      <header class="panel-head">
+        <h2>آيات بحاجة إلى إعادة تثبيت</h2>
+        <p class="sub">قائمة مجمّعة من جلسات المراجعة وحصص السرد، رتّبها حسب الأولوية</p>
+      </header>
+      <div class="card toolbar">
+        <div class="segmented" id="weakFilter">
+          <button class="seg-btn active" data-f="pending">قيد المتابعة</button>
+          <button class="seg-btn" data-f="resolved">تم تثبيتها</button>
+          <button class="seg-btn" data-f="all">الكل</button>
+        </div>
+      </div>
+      <div id="weakList" class="card"></div>
+    </section>
+
+    <!-- ---------- الإحصائيات ---------- -->
+    <section class="tab-panel" id="tab-stats">
+      <header class="panel-head">
+        <h2>الإحصائيات</h2>
+        <p class="sub">تحليل مسيرتك في المراجعة والسرد</p>
+      </header>
+
+      <div class="stat-grid" id="statsCards"></div>
+
+      <div class="card">
+        <h3>عدد الجلسات حسب الأسبوع (آخر 10 أسابيع)</h3>
+        <canvas id="chartWeeks" height="90"></canvas>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>الآيات المراجَعة حسب السورة (الأكثر مراجعة)</h3>
+          <canvas id="chartSurahs" height="140"></canvas>
+        </div>
+        <div class="card">
+          <h3>توزيع نوع الجلسات</h3>
+          <canvas id="chartTypes" height="140"></canvas>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>مؤشر تغطية القرآن (٦٢٣٦ آية)</h3>
+        <div class="progress-outer">
+          <div class="progress-inner" id="coverageBar"></div>
+        </div>
+        <p class="sub" id="coverageText"></p>
+      </div>
+    </section>
+
+    <!-- ---------- النسخ الاحتياطي ---------- -->
+    <section class="tab-panel" id="tab-backup">
+      <header class="panel-head">
+        <h2>النسخ الاحتياطي واستعادة البيانات</h2>
+        <p class="sub">بياناتك محفوظة محليًا في متصفحك — خذ نسخة احتياطية بانتظام</p>
+      </header>
+
+      <div class="card">
+        <h3>تصدير نسخة احتياطية</h3>
+        <p class="sub">سيتم تنزيل ملف JSON يحوي جميع جلساتك وملاحظاتك.</p>
+        <button class="btn-primary" id="exportBtn">تنزيل نسخة احتياطية</button>
+      </div>
+
+      <div class="card">
+        <h3>استيراد نسخة احتياطية</h3>
+        <p class="sub">اختر ملف JSON تم تصديره مسبقًا لاستعادة البيانات.</p>
+        <input type="file" id="importFile" accept="application/json">
+        <div class="form-msg" id="importMsg"></div>
+      </div>
+
+      <div class="card">
+        <h3>منطقة الخطر</h3>
+        <p class="sub">حذف جميع البيانات المخزّنة نهائيًا من هذا المتصفح. لا يمكن التراجع عن هذا الإجراء.</p>
+        <button class="btn-danger" id="wipeBtn">حذف كل البيانات</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
