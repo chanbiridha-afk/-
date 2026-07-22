@@ -1,0 +1,35 @@
+{
+  "name": "وِرْد — متابعة مراجعة القرآن الكريم",
+  "short_name": "وِرْد",
+  "description": "تطبيق لمتابعة جلسات مراجعة الحفظ وحصص السرد وتثبيت الآيات",
+  "id": "/",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl",
+  "background_color": "#0F2A24",
+  "theme_color": "#0F2A24",
+  "categories": ["education", "lifestyle", "productivity"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
